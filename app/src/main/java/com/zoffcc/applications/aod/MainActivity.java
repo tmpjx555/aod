@@ -81,6 +81,10 @@ public class MainActivity extends AppCompatActivity implements CustomListAdapter
     {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        // Every control is filled from the stored settings below. Without this
+        // line Android puts the old positions back when the screen is rebuilt
+        // (after an import), and they would be saved over the new settings.
+        findViewById(R.id.settings_scroll).setSaveFromParentEnabled(false);
         prefs = Prefs.get(this);
 
         // let this window see the real cutout so "detect" can measure it
