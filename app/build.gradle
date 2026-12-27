@@ -40,8 +40,8 @@ android {
         applicationId "com.zoffcc.applications.aod"
         minSdk 28          // Android 9: DisplayCutout, GLOBAL_ACTION_LOCK_SCREEN, setShowWhenLocked
         targetSdk 34
-        versionCode 10109
-        versionName "1.1.9"
+        versionCode 10110
+        versionName "1.1.10"
 
         vectorDrawables.useSupportLibrary = true
         buildConfigField "String", "GitHash", "\"${getGitHash()}\""
