@@ -66,17 +66,28 @@ jobs:
 
       - name: privacy guard, unit tests, build
         run: |
-          ./gradlew --no-daemon :app:verifyNoMessageTextAccess :app:testDebugUnitTest :app:assembleDebug
+          ./gradlew --no-daemon :app:verifyNoMessageTextAccess :app:testDebugUnitTest :app:assembleDebug :app:assembleNightly
 
       - name: APK privacy scan
         run: |
           python3 tools/check_apk_privacy.py app/build/outputs/apk/debug/app-debug.apk
+          python3 tools/check_apk_privacy.py app/build/outputs/apk/nightly/app-nightly.apk
 
       - name: upload APK
         uses: actions/upload-artifact@v7
         with:
           name: aod-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      # Signed with the debug key, which is created new on every build machine.
+      - name: rename nightly APK
+        run: cp app/build/outputs/apk/nightly/app-nightly.apk aod-nightly.apk
+
+      - name: upload nightly APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: aod-nightly-apk
+          path: aod-nightly.apk
 
       - name: upload test reports
         if: always()
@@ -86,6 +97,39 @@ jobs:
           path: |
             app/build/reports/tests/testDebugUnitTest
             app/build/test-results/testDebugUnitTest
+
+  # -------------------------------------------------------------------------
+  # Put the APK for testers into the nightly release. Always the same file
+  # name, so the old one is replaced. Only on a push to master.
+  # -------------------------------------------------------------------------
+  publish-nightly-apk:
+    name: Publish nightly APK
+    needs: [checks]
+    if: |
+      always() &&
+      needs.checks.result == 'success' &&
+      github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: download nightly APK
+        uses: actions/download-artifact@v8
+        with:
+          name: aod-nightly-apk
+
+      - name: Upload to nightly release
+        uses: ncipollo/release-action@v1
+        with:
+          allowUpdates: true
+          tag: nightly
+          omitBodyDuringUpdate: true
+          omitNameDuringUpdate: true
+          prerelease: true
+          replacesArtifacts: true
+          artifactErrorsFailBuild: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+          artifacts: "aod-nightly.apk"
 
   # -------------------------------------------------------------------------
   # Device tests and screenshots on an emulator.

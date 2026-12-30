@@ -477,7 +477,7 @@ so it can be installed next to the normal app.
   always-on panel). On a push to master the `nightly` tag is moved to that commit
   and the four screenshots are published to the `nightly` release under the
   same names every time (`aod_nightly_settings.png`, `_picker`, `_aod`,
-  `_lockscreen`), replacing the previous set
+  `_lockscreen`), replacing the previous set, together with `aod-nightly.apk`
 - `.github/dependabot.yml` -- weekly dependency and GitHub Actions updates
 - minSdk 28 (Android 9), targetSdk 34
 - Dependencies: appcompat, recyclerview (UI only). Everything else is
