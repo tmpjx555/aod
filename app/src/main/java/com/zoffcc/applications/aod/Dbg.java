@@ -32,6 +32,14 @@ public final class Dbg
 
     private Dbg() {}
 
+    /** Writes which build this is, so that a log sent by a user shows it. */
+    public static void logVersion(String component)
+    {
+        log(component, "app version=" + BuildConfig.VERSION_NAME
+                + " code=" + BuildConfig.VERSION_CODE
+                + " commit=" + BuildConfig.GitHash);
+    }
+
     public static void log(String component, String msg)
     {
         if (DEBUG_LOGGING)

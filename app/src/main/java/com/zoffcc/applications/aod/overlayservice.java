@@ -155,6 +155,7 @@ public class overlayservice extends AccessibilityService
         super.onServiceConnected();
         Log.i(TAG, "onServiceConnected");
         Dbg.log("overlay", "onServiceConnected");
+        Dbg.logVersion("overlay");
         Prefs.markAccessSeen(this);
         h.postDelayed(this::bootstrap, 600L);
     }
@@ -361,6 +362,8 @@ public class overlayservice extends AccessibilityService
             String a = intent.getAction();
             if (Intent.ACTION_SCREEN_OFF.equals(a))
             {
+                // every time, because the start of a long log is often missing
+                Dbg.logVersion("overlay");
                 Dbg.log("overlay", "recv SCREEN_OFF " + state());
                 // The awake canvas keeps the panel on, so a screen-off while
                 // it is up is the power button (or our own lock at the end of
