@@ -422,7 +422,8 @@ adb logcat -s AODDBG                                   # troubleshooting only
 adb logcat -s AODDBG AOD-Overlay AOD-Notifications AOD-Main AOD-Boot
 ```
 
-`Dbg.DEBUG_LOGGING = false` silences the `AODDBG` stream completely; the
+The `AODDBG` stream is only on in the nightly build (`DEBUG_LOGGING` in
+`app/build.gradle`) and completely silent in every other build; the
 component tags are built from `Dbg.TAG_PREFIX` so they cannot drift apart.
 Neither stream ever contains notification titles or message text -- the app
 never reads them (see [PRIVACY.md](PRIVACY.md)).
@@ -430,10 +431,28 @@ never reads them (see [PRIVACY.md](PRIVACY.md)).
 Wake locks appear in `dumpsys power` as `aod:notifications`, `aod:light`,
 `aod:draw` and `aod:wake`.
 
+## Nightly build for testing
+
+`aod-nightly.apk` in the
+[nightly release](https://github.com/zoff99/aod/releases/tag/nightly) is built
+from the newest commit, with the `AODDBG` log switched on. It is called
+"AoD Nightly" and has its own app id (`com.zoffcc.applications.aod.nightly`),
+so it can be installed next to the normal app.
+
+- Turn off *Enabled (master)* in the normal app first, otherwise both apps draw
+  on the screen
+- Give the nightly its own notification access and accessibility service
+- Every nightly is signed with a new random key: uninstall the old one before
+  you install a newer one (export your settings first)
+- The log has no names or messages, but it lists the apps that notify you and
+  their notification keys, which can contain an account id or phone number.
+  Look through it before you post it
+
 ## Build
 
 - JDK 17, Android SDK 34, Gradle 8.9 (wrapper included)
-- `./gradlew assembleDebug` (shrinking is on in both variants: unused
+- `./gradlew assembleNightly` -- the build for testers, see above
+- `./gradlew assembleDebug` (shrinking is on in all variants: unused
   library code is dropped, no obfuscation -- see `app/proguard-rules.pro`)
 - the **test** APK has its own rules (`app/test-proguard-rules.pro`): R8 runs
   but shrinks, optimises and renames nothing. AGP minifies the androidTest

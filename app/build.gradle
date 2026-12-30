@@ -45,6 +45,8 @@ android {
 
         vectorDrawables.useSupportLibrary = true
         buildConfigField "String", "GitHash", "\"${getGitHash()}\""
+        // the verbose log (see Dbg.java); only the nightly build turns it on
+        buildConfigField "boolean", "DEBUG_LOGGING", "false"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
@@ -56,7 +58,7 @@ android {
     }
 
     buildTypes {
-        // Shrinking is on in both variants on purpose: it drops the unused
+        // Shrinking is on in all variants on purpose: it drops the unused
         // AndroidX notification helpers, so the code that could read a
         // notification title or message body is not in the APK at all.
         // No obfuscation, no optimisation - see app/proguard-rules.pro.
@@ -71,6 +73,14 @@ android {
             minifyEnabled true
             shrinkResources false
             proguardFiles 'proguard-rules.pro'
+        }
+        // For testers: with the verbose log, and with its own app id so it can
+        // be installed next to the normal app. Signed with the debug key.
+        nightly {
+            initWith debug
+            applicationIdSuffix ".nightly"
+            versionNameSuffix "-nightly-${getGitHash()}"
+            buildConfigField "boolean", "DEBUG_LOGGING", "true"
         }
     }
 

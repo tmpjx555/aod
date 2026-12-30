@@ -8,8 +8,8 @@ import android.util.Log;
  * Two streams, both easy to filter:
  *
  *  - {@link #TAG} ("AODDBG") carries the verbose troubleshooting log written
- *    through {@link #log(String, String)}. Set DEBUG_LOGGING to false to
- *    silence all of it: `adb logcat -s AODDBG` then prints nothing.
+ *    through {@link #log(String, String)}. While DEBUG_LOGGING is false
+ *    all of it is silent: `adb logcat -s AODDBG` then prints nothing.
  *  - {@link #TAG_PREFIX} + component ("AOD-Overlay", "AOD-Notifications",
  *    "AOD-Main", "AOD-Boot") carries the few lifecycle and error messages
  *    that stay in a release build. They are always on and never contain
@@ -20,7 +20,8 @@ import android.util.Log;
  */
 public final class Dbg
 {
-    public static final boolean DEBUG_LOGGING = false;
+    /** Set in app/build.gradle: true in the nightly build, false otherwise. */
+    public static final boolean DEBUG_LOGGING = BuildConfig.DEBUG_LOGGING;
 
     /** logcat tag of the verbose, switchable troubleshooting stream. */
     public static final String TAG = "AODDBG";
