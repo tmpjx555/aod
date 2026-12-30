@@ -203,7 +203,8 @@ public class MainActivity extends AppCompatActivity implements CustomListAdapter
     private boolean isNotificationServiceEnabled()
     {
         String flat = Settings.Secure.getString(getContentResolver(), "enabled_notification_listeners");
-        return flat != null && flat.contains(getPackageName());
+        // with the "/" after it, a longer app id that starts the same is no match
+        return flat != null && flat.contains(getPackageName() + "/");
     }
 
     private boolean isAccessibilityEnabled()
