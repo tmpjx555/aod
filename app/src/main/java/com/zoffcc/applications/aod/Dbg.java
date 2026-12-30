@@ -37,7 +37,9 @@ public final class Dbg
     {
         log(component, "app version=" + BuildConfig.VERSION_NAME
                 + " code=" + BuildConfig.VERSION_CODE
-                + " commit=" + BuildConfig.GitHash);
+                + " commit=" + BuildConfig.GitHash
+                + " build=" + BuildConfig.BUILD_TYPE
+                + " debug=" + BuildConfig.DEBUG);
     }
 
     public static void log(String component, String msg)
