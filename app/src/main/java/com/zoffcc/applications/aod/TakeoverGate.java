@@ -25,6 +25,8 @@ public final class TakeoverGate
      * away while the phone is still ringing, as soon as its calling screen is
      * open. So a call that cannot be swiped away owns the screen as well,
      * until its notification is gone.
+     *
+     * @param call it is a call, and the black field would cover it
      */
     public static boolean ownsScreen(boolean fullScreen, boolean call, boolean clearable)
     {

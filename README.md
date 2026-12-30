@@ -207,17 +207,18 @@ per-app color, and the light duration ends them like any other burst. The
 app filter still wins: an app you excluded there never lights up.
 
 **Calls take the screen back.** While a notification with a `fullScreenIntent`
-(an incoming call, or an alarm taking over the screen) or a call that cannot be
-swiped away is active, the AOD overlay hides itself completely -- black field,
-icons and clock included -- so the calling screen is visible and usable. The
-overlay window sits above every app window, so stepping aside is the only way to
-show it. When the takeover notification goes away (answered, declined or
-dismissed), the light returns per your settings. Some phone apps drop the
-`fullScreenIntent` while the phone is still ringing, so the category and the
-call layout count as well. An ongoing call that carries one of these also keeps
-the overlay hidden, so you can always reach the button to hang up. This works
-for any app's incoming call, even one excluded by the app filter, and needs no
-extra permission: only the metadata listed above is checked, never any content.
+(an incoming call, or an alarm taking over the screen) is active, the AOD
+overlay hides itself completely -- black field, icons and clock included -- so
+the calling screen is visible and usable. The overlay window sits above every
+app window, so stepping aside is the only way to show it. When the takeover
+notification goes away (answered, declined or dismissed), the light returns per
+your settings. Some phone apps drop the `fullScreenIntent` while the phone is
+still ringing. With *Keep the panel awake for the dark screen* on, the black
+field would then cover the call, so with that setting any call that cannot be
+swiped away (see the signals above) keeps the overlay hidden until it is over.
+This works for any app's incoming call, even one excluded by the app filter, and
+needs no extra permission: only the metadata listed above is checked, never any
+content.
 Some apps use a `fullScreenIntent` for a normal message as well, which keeps the
 overlay hidden until you swipe it away. Switch on *Hide only briefly for
 swipeable notifications* (off by default) to limit that to one minute.

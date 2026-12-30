@@ -284,7 +284,10 @@ public class notificationobserver extends NotificationListenerService
         boolean service = (n.flags & Notification.FLAG_FOREGROUND_SERVICE) != 0;
         boolean clearable = sbn.isClearable() && !service;
         boolean fullScreen = n.fullScreenIntent != null;
-        if (!TakeoverGate.ownsScreen(fullScreen, isCall(n, templateOf(n)), clearable))
+        // Only with this setting does the black field stay while the display
+        // is on. Without it a call that turns the display on is never covered.
+        boolean call = Prefs.awakePanel(this) && isCall(n, templateOf(n));
+        if (!TakeoverGate.ownsScreen(fullScreen, call, clearable))
         {
             return false;
         }
