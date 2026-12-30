@@ -71,6 +71,9 @@ jobs:
       - name: APK privacy scan
         run: |
           python3 tools/check_apk_privacy.py app/build/outputs/apk/debug/app-debug.apk
+
+      - name: APK privacy scan for nightly
+        run: |
           python3 tools/check_apk_privacy.py app/build/outputs/apk/nightly/app-nightly.apk
 
       - name: upload APK
